@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servo quadruped: RL walking on hobby servos · Johannes Ihle</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<a class="back" href="../index.html">← Johannes Ihle</a>
+<h1>Servo quadruped: RL walking on hobby servos</h1>
+<p class="links"><a href="https://hdl.handle.net/11250/5318022">Master's thesis (NTNU, 2025)</a><span>Code: coming soon</span></p>
+
+<div class="pair">
+<figure>
+<video src="../media/quad_run_push.mp4" poster="../media/quad_run_push_poster.jpg" controls="" muted="" playsinline="" loop="" preload="metadata"></video>
+<figcaption>Walking on a carpet controlled via keyboard. Cable is ethernet cable.<br>More tests once I have new circlips, so bearings don't go flying like they do at the end here.</figcaption>
+</figure>
+<figure>
+<video src="../media/thesis_jump.mp4" poster="../media/thesis_jump_poster.jpg" controls="" muted="" playsinline="" preload="metadata"></video>
+<figcaption>From my master's thesis with Daniel Skauge: a manually scripted forward jump, 0.40 m high, with springs helping the knees. The rope catches the robot before it lands.<br>Metal springs increase COM jump height by 30%.</figcaption>
+</figure>
+</div>
+
+<h2>Walking with RL</h2>
+<ul>
+<li>Walking policies trained in Isaac Lab on a servo model fitted to data from thesis system identification rig (details coming with code).</li>
+<li>On the robot, RL runs at 100Hz on a Khadas VIM3.</li>
+<li>Both IMU-only and IMU+joint angle policies walk fine on the real robot (an experiment, because many cheap servos come without exposed joint readings).</li>
+</ul>
+<p>A better walking video and some very simple parkour are coming once I get ahold of some new circlips. In the video above some bearings go flying because one of the knee bearings lacks them.</p>
+<figure>
+<video src="../media/sim_walk.mp4" poster="../media/sim_walk_poster.jpg" controls="" muted="" playsinline="" loop="" preload="metadata"></video></figure>
+<figure>
+<img src="../media/actuator_rig.jpg" alt="The actuator rig: a servo swings an arm with a steel weight and an IMU at the end">
+<figcaption>The rig built to do sys-id on the actuators. The servo swings an arm with known inertia, and an IMU on the arm measures the acceleration, which gives torque without a torque sensor.</figcaption></figure>
+
+<h2>Thesis: jumping with parallel springs</h2>
+<p>Robot was designed (Solidworks) and built as part of my thesis at NTNU. Steel springs were the unique feature, increasing hardware jump height by 30% for manually scripted jumps (0.33m to 0.43m).</p>
+<p>With them, robot can clear the ground by an entire leg length (about 20cm).</p>
+<p>System identification rig was built as part of thesis to do system identification on the motors used in simulation to train RL policies.</p>
+
+<h2>Photos</h2>
+<div class="pair">
+<figure><img src="../media/quad_photo_1.jpg" alt="The quadruped, side view"></figure>
+<figure><img src="../media/quad_photo_2.jpg" alt="The quadruped, front view"></figure>
+</div>
+
+<h2>Some exploded views</h2>
+<figure>
+<img src="../media/exploded_leg.png" alt="Exploded view of a leg with numbered parts: knee motor, crank, spring, coupler, thigh and shank">
+<figcaption>Leg. The knee motor sits up by the hip and drives the shank through a four-bar linkage, with the spring in parallel.</figcaption>
+</figure>
+<div class="pair">
+<figure><img src="../media/exploded_body.png" alt="Exploded view of the main body with numbered parts"><figcaption>Main body, seen upside down.</figcaption></figure>
+<figure><img src="../media/exploded_electronics.png" alt="Exploded view of the electronics plate with numbered parts"><figcaption>Electronics plate.</figcaption></figure>
+</div>
+</main>
+</body>
+</html>
